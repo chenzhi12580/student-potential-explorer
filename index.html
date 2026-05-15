@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>森联学生未来能力探索系统</title>
+  <meta name="description" content="5分钟看看你更适合哪类未来能力。轻松探索你的兴趣方向和潜能。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- ==================== 首页 ==================== -->
+  <div id="step-home">
+    <div class="home-hero">
+      <div class="home-logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h1 class="home-title">5分钟看看你更适合哪类未来能力</h1>
+      <p class="home-subtitle">
+        不是考试，也不是心理测试。通过轻松选择和简单回答，了解你更适合技术、设计、表达、创意、组织、工具还是商业类学习方向。
+      </p>
+      <div class="home-features">
+        <div class="home-feature"><span class="home-feature-icon">&#9201;</span> 约5分钟</div>
+        <div class="home-feature"><span class="home-feature-icon">&#9997;</span> 12道选择 + 3道问答</div>
+        <div class="home-feature"><span class="home-feature-icon">&#127919;</span> 个性化能力画像</div>
+      </div>
+      <button class="btn btn-primary btn-lg" id="btn-start">开始探索</button>
+    </div>
+  </div>
+
+  <!-- ==================== 选择题页面 ==================== -->
+  <div id="step-question" style="display:none;">
+    <div class="progress-section">
+      <div class="progress-header">
+        <span class="progress-label" id="step-text">选择题 1 / 12</span>
+        <span class="progress-number" id="progress-text">6%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <div id="choice-container"></div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary btn-sm" id="btn-prev-choice" style="display:none;">上一步</button>
+      <div></div>
+    </div>
+  </div>
+
+  <!-- ==================== 开放题页面 ==================== -->
+  <div id="step-open" style="display:none;">
+    <div class="progress-section">
+      <div class="progress-header">
+        <span class="progress-label" id="step-text-open">自由回答 1 / 3</span>
+        <span class="progress-number" id="progress-text-open"></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-bar-open"></div>
+      </div>
+    </div>
+
+    <div id="open-container"></div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary btn-sm" id="btn-prev-open" style="display:none;">上一步</button>
+      <div></div>
+    </div>
+  </div>
+
+  <!-- ==================== 分析中页面 ==================== -->
+  <div id="step-analyzing" style="display:none;">
+    <div class="analyzing-section">
+      <div class="analyzing-icon">
+        <div class="analyzing-spinner"></div>
+      </div>
+      <div class="analyzing-title">正在生成你的未来能力画像</div>
+      <div class="analyzing-text" id="analysis-text">正在分析你的选择倾向…</div>
+    </div>
+  </div>
+
+  <!-- ==================== 结果页面 ==================== -->
+  <div id="step-result" style="display:none;">
+    <div class="result-section">
+
+      <!-- 结果标题 -->
+      <div class="result-header">
+        <h1>你的未来能力画像</h1>
+        <p>根据你的选择和回答，以下是我们为你生成的分析报告</p>
+      </div>
+
+      <!-- 潜能标签 -->
+      <div class="result-block">
+        <div class="result-block-title">
+          <span class="icon icon-blue">&#9733;</span>
+          你的潜能标签
+        </div>
+        <div class="result-tags" id="result-tags"></div>
+      </div>
+
+      <!-- 简短结论 -->
+      <div class="result-block">
+        <div class="result-block-title">
+          <span class="icon icon-purple">&#9998;</span>
+          简短结论
+        </div>
+        <div class="result-conclusion" id="result-conclusion"></div>
+      </div>
+
+      <!-- 能力维度 -->
+      <div class="result-block">
+        <div class="result-block-title">
+          <span class="icon icon-green">&#9670;</span>
+          能力维度分布
+        </div>
+        <div id="result-dimensions"></div>
+      </div>
+
+      <!-- 证据依据 -->
+      <div class="result-block">
+        <div class="result-block-title">
+          <span class="icon icon-blue">&#128270;</span>
+          判断依据
+        </div>
+        <div class="result-evidence" id="result-evidence" style="font-size:0.9rem;color:#475569;line-height:1.8;"></div>
+      </div>
+
+      <!-- 推荐项目 -->
+      <div class="result-block">
+        <div class="result-block-title">
+          <span class="icon icon-orange">&#127919;</span>
+          适合你的项目类型
+        </div>
+        <div id="result-projects"></div>
+      </div>
+
+      <!-- 可能遇到的困难 -->
+      <div class="result-block">
+        <div class="result-block-title">
+          <span class="icon icon-pink">&#9888;</span>
+          学习中可能遇到的困难
+        </div>
+        <div id="result-risks"></div>
+      </div>
+
+      <!-- 学生版 / 家长版切换 -->
+      <div class="result-block">
+        <div class="result-tabs">
+          <button class="result-tab active" data-tab="student">给学生的话</button>
+          <button class="result-tab" data-tab="parent">给家长的话</button>
+        </div>
+
+        <div class="result-panel active" id="panel-student">
+          <div id="result-student-msg" style="font-size:0.95rem;color:#475569;line-height:1.8;"></div>
+        </div>
+
+        <div class="result-panel" id="panel-parent">
+          <div id="result-parent-msg" style="font-size:0.95rem;color:#475569;line-height:1.8;"></div>
+        </div>
+      </div>
+
+      <!-- 推荐课程路径 -->
+      <div class="result-block">
+        <div class="result-block-title">
+          <span class="icon icon-purple">&#128218;</span>
+          推荐学习路径
+        </div>
+        <div id="result-course-path"></div>
+      </div>
+
+      <!-- 重新测试 -->
+      <div class="restart-section">
+        <button class="btn btn-outline" id="btn-restart">重新测试</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- JS 文件加载顺序：questions → scoring → report → app -->
+<script src="js/questions.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
